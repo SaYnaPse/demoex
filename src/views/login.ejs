@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<section class="card form-card">
+  <h1>Авторизация</h1>
+  <p class="hint">Для администратора: логин admin, пароль restaurant.</p>
+  <% if (errors.length) { %>
+    <div class="errors"><% errors.forEach(error => { %><p><%= error %></p><% }) %></div>
+  <% } %>
+  <form method="post" class="form">
+    <label>Логин
+      <input name="login" required value="<%= values.login || '' %>">
+    </label>
+    <label>Пароль
+      <input type="password" name="password" required>
+    </label>
+    <button class="btn" type="submit">Войти</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Я буду кушать</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/">Я буду кушать</a>
+  <nav class="nav">
+    <% if (isAdmin) { %>
+      <a href="/admin">Админ-панель</a>
+      <form method="post" action="/logout"><button>Выйти</button></form>
+    <% } else if (user) { %>
+      <a href="/bookings">Мои бронирования</a>
+      <a href="/book">Забронировать</a>
+      <form method="post" action="/logout"><button>Выйти</button></form>
+    <% } else { %>
+      <a href="/login">Вход</a>
+      <a class="btn-small" href="/register">Регистрация</a>
+    <% } %>
+  </nav>
+</header>
+<main class="container">
+  <% if (message) { %>
+    <div class="toast <%= message.type === 'bad' ? 'bad' : 'ok' %>"><%= message.text %></div>
+  <% } %>

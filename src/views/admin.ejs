@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<section class="page-head">
+  <h1>Панель администратора</h1>
+</section>
+
+<form class="filters card" method="get">
+  <input name="q" placeholder="Поиск по имени, логину, телефону" value="<%= query.q || '' %>">
+  <input type="date" name="date" value="<%= query.date || '' %>">
+  <select name="status">
+    <option value="">Все статусы</option>
+    <% Object.entries(statusNames).forEach(([value, title]) => { %>
+      <option value="<%= value %>" <%= query.status === value ? 'selected' : '' %>><%= title %></option>
+    <% }) %>
+  </select>
+  <button class="btn" type="submit">Фильтровать</button>
+</form>
+
+<% if (!bookings.length) { %>
+  <div class="card empty">Заявок не найдено.</div>
+<% } %>
+
+<div class="admin-list">
+  <% bookings.forEach(item => { %>
+    <article class="card admin-card">
+      <div class="card-row">
+        <strong><%= new Date(item.booking_date).toLocaleDateString('ru-RU') %> в <%= String(item.booking_time).slice(0,5) %></strong>
+        <span class="badge <%= item.status %>"><%= item.status_title %></span>
+      </div>
+      <p><b>Клиент:</b> <%= item.last_name %> <%= item.first_name %> (@<%= item.login %>)</p>
+      <p><b>Гостей:</b> <%= item.guests %></p>
+      <p><b>Телефон заявки:</b> <%= item.contact_phone %></p>
+      <p><b>Почта:</b> <%= item.email %></p>
+      <% if (item.review_text) { %>
+        <div class="review-box">Отзыв: <%= item.rating %>/5<br><%= item.review_text %></div>
+      <% } %>
+      <form method="post" action="/admin/bookings/<%= item.id %>/status" class="status-form">
+        <select name="status">
+          <% Object.entries(statusNames).forEach(([value, title]) => { %>
+            <option value="<%= value %>" <%= item.status === value ? 'selected' : '' %>><%= title %></option>
+          <% }) %>
+        </select>
+        <button class="btn ghost" type="submit">Сменить статус</button>
+      </form>
+    </article>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

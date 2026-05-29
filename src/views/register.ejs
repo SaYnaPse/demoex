@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<section class="card form-card">
+  <h1>Регистрация</h1>
+  <% if (errors.length) { %>
+    <div class="errors"><% errors.forEach(error => { %><p><%= error %></p><% }) %></div>
+  <% } %>
+  <form method="post" class="form">
+    <label>Логин на кириллице, минимум 6 символов
+      <input name="login" required minlength="6" pattern="[А-Яа-яЁё]{6,}" value="<%= values.login || '' %>" placeholder="например, клиент">
+    </label>
+    <label>Пароль, минимум 6 символов
+      <input type="password" name="password" required minlength="6" placeholder="******">
+    </label>
+    <label>Имя
+      <input name="first_name" required value="<%= values.first_name || '' %>">
+    </label>
+    <label>Фамилия
+      <input name="last_name" required value="<%= values.last_name || '' %>">
+    </label>
+    <label>Телефон
+      <input name="phone" required pattern="\+7\([0-9]{3}\)-[0-9]{3}-[0-9]{2}-[0-9]{2}" value="<%= values.phone || '' %>" placeholder="+7(999)-123-45-67">
+    </label>
+    <label>Электронная почта
+      <input type="email" name="email" required value="<%= values.email || '' %>" placeholder="mail@example.ru">
+    </label>
+    <button class="btn" type="submit">Зарегистрироваться</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

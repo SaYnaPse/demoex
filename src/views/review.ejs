@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<section class="card form-card">
+  <h1>Отзыв о посещении</h1>
+  <p>Бронирование: <%= new Date(booking.booking_date).toLocaleDateString('ru-RU') %> в <%= String(booking.booking_time).slice(0,5) %></p>
+  <% if (errors.length) { %>
+    <div class="errors"><% errors.forEach(error => { %><p><%= error %></p><% }) %></div>
+  <% } %>
+  <form method="post" class="form">
+    <label>Оценка
+      <select name="rating" required>
+        <% for (let i = 5; i >= 1; i--) { %>
+          <option value="<%= i %>" <%= Number(values.rating) === i ? 'selected' : '' %>><%= i %></option>
+        <% } %>
+      </select>
+    </label>
+    <label>Текст отзыва
+      <textarea name="text" required minlength="5"><%= values.text || '' %></textarea>
+    </label>
+    <button class="btn" type="submit">Сохранить отзыв</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<section class="page-head">
+  <h1>Мои бронирования</h1>
+  <a class="btn" href="/book">Новое бронирование</a>
+</section>
+
+<% if (!bookings.length) { %>
+  <div class="card empty">Бронирований пока нет.</div>
+<% } %>
+
+<div class="cards-grid">
+  <% bookings.forEach(item => { %>
+    <article class="card booking-card">
+      <div class="card-row">
+        <strong><%= new Date(item.booking_date).toLocaleDateString('ru-RU') %> в <%= String(item.booking_time).slice(0,5) %></strong>
+        <span class="badge <%= item.status %>"><%= item.status_title %></span>
+      </div>
+      <p>Гостей: <%= item.guests %></p>
+      <p>Телефон: <%= item.contact_phone %></p>
+      <% if (item.status === 'visited' && !item.review_id) { %>
+        <a class="btn ghost" href="/reviews/<%= item.id %>">Оставить отзыв</a>
+      <% } %>
+      <% if (item.review_id) { %>
+        <div class="review-box">Оценка: <%= item.rating %>/5<br><%= item.review_text %></div>
+      <% } %>
+    </article>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
